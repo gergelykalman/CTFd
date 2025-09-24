@@ -29,8 +29,10 @@ services:
     restart: always
     volumes:
       - ./conf/nginx/http.conf:/etc/nginx/nginx.conf
+      - ./conf/nginx/tls:/etc/nginx/tls
     ports:
       - 80:80
+      - 443:443
     depends_on:
       - ctfd
 
@@ -62,3 +64,4 @@ networks:
     default:
     internal:
         internal: true
+
